@@ -1,7 +1,28 @@
-export default function Gallery() {
+import Link from "next/link"
+
+export default async function Gallery() {
+
+  const response = await fetch('https://dummyjson.com/users')
+  // console.log(response)
+  const result = await response.json()
+  // console.log(result)
+  const allUsers = result.users
+  console.log(allUsers)
+
   return (
     <>
-      Gallery-component
+      <div className="px-10">
+        <h1 className="text-2xl text-center text-blue-600 mb-6">Gallery</h1>
+        <div className="grid grid-cols-4 mb-5">
+          {allUsers.map((user: any) => (
+            <div className="shadow rounded p-3">
+              <Link href={`/gallery/${user.id}`}>
+                <img src={user.image} width={200} height={100} alt={user.firstName} />
+              </Link>
+            </div>
+          ))}
+        </div>
+      </div>
     </>
   );
 }
