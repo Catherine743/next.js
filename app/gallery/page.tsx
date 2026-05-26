@@ -17,7 +17,7 @@ export default async function Gallery() {
           {allUsers.map((user: any) => (
             <div className="shadow rounded p-3">
               <Link href={`/gallery/${user.id}`}>
-                <img src={user.image} width={200} height={100} alt={user.firstName} />
+                <img src={user.image} width={200} height={100} alt="" />
               </Link>
             </div>
           ))}
