@@ -1,5 +1,4 @@
-
-import { notFound } from 'next/navigation'
+import notFound from "@/app/not-found"
 
 async function fetchUser(id: Number) {
     const response = await fetch(`https://dummyjson.com/users/${id}`)
